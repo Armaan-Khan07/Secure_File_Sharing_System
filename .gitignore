@@ -1,0 +1,6 @@
+keys/
+uploads/
+certs/
+*.db
+__pycache__/
+venv/

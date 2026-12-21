@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block content %}
+<h2>My files</h2>
+<form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data" class="card">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="file" name="file" required>
+<small>Max 10 MB. Allowed: txt, pdf, png, jpg, docx, xlsx, pptx, zip, csv. Encrypted on upload.</small>
+<button>Upload</button></form>
+{% for f in files %}
+<div class="card">
+<b>{{ f.orig_name }}</b> <small>{{ f.size }} bytes</small><br>
+<small class="hash">SHA-256: {{ f.sha256 }}</small>
+<div class="row">
+<a class="btn" href="{{ url_for('download', fid=f.id) }}">Download</a>
+<form method="post" action="{{ url_for('delete', fid=f.id) }}" class="inline">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger">Delete</button></form></div>
+<form method="post" action="{{ url_for('share', fid=f.id) }}" class="row">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Expires (min) <input name="minutes" type="number" value="15" min="1" max="1440"></label>
+<label>Max downloads <input name="max_dl" type="number" value="1" min="1" max="10"></label>
+<button>Create share link</button></form>
+</div>
+{% else %}<p>No files yet.</p>{% endfor %}
+{% endblock %}

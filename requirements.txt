@@ -1,0 +1,5 @@
+Flask>=3.0
+Flask-WTF>=1.2
+Flask-Limiter>=3.5
+cryptography>=42.0
+gunicorn>=23.0

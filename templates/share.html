@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h2>Shared file</h2>
+<div class="card">
+<b>{{ s.orig_name }}</b> <small>{{ s.size }} bytes</small><br>
+<small class="hash">SHA-256: {{ s.sha256 }}</small><br>
+<small>Downloads left: {{ s.max_dl - s.downloads }}</small>
+<form method="post" action="{{ url_for('share_download', token=token) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button>Download</button></form></div>
+{% endblock %}

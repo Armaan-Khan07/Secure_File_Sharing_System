@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h2>Audit log</h2>
+<div class="scroll"><table>
+<tr><th>Time</th><th>IP</th><th>Action</th><th>Detail</th></tr>
+{% for r in rows %}<tr><td>{{ r.ts | int }}</td><td>{{ r.ip }}</td><td>{{ r.action }}</td><td>{{ r.detail }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
