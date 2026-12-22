@@ -1,6 +1,7 @@
+venv/
 keys/
 uploads/
 certs/
-*.db
+secureshare.db
 __pycache__/
-venv/
+*.pyc
