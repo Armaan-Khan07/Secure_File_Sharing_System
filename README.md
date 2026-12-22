@@ -15,6 +15,18 @@ A secure file sharing web app built with **Python Flask** as a **Network Securit
 
 ---
 
+## 📸 Screenshots
+
+| Login | Dashboard |
+|-------|-----------|
+| ![Login](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+
+| Share Link | Audit Log |
+|------------|-----------|
+| ![Share link](docs/screenshots/share.png) | ![Audit log](docs/screenshots/logs.png) |
+
+---
+
 ## 🛡️ Security Design
 
 | # | Threat | Protection |
